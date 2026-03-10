@@ -293,7 +293,31 @@
         <!-- Header -->
         <div class="header">
             <h1> Android Fragments-Practical Example</h1>
-    
+    <h2>Assignment  for Tommorow Class  
+     Assignment: Implementing a Multi-Chapter Book Viewer
+Objective: To demonstrate proficiency in the Android Fragment lifecycle and the integration of background Services and Intents for data management.
+
+1. Problem Statement
+Design and develop an Android application that displays a book consisting of 9 Chapters. The UI must be modular, and the data handling for these chapters must occur in the background to ensure a smooth user experience.
+
+2. Technical Requirements
+A. Fragment Implementation
+Create a BookDisplayFragment to render the chapter content.
+
+The Fragment must override and demonstrate the use of key lifecycle methods: onAttach(), onCreateView(), and onDetach().
+
+Use a TextView or WebView inside the fragment to display the text of the 9 chapters.
+
+B. Intent Handling
+Use Intents to pass the specific "Chapter Number" from the main activity to the Fragment.
+
+Implement an Explicit Intent to trigger the background service when a user selects a chapter.
+
+C. Service Integration
+Create a Started Service (or JobIntentService) to simulate fetching the book data (e.g., retrieving text from a local string array or a mock database).
+
+The Service should handle the logic of "loading" the chapter and then communicate back to the UI that the data is ready.
+    </h2>
         </div>
 
         <!-- Example Grid -->
