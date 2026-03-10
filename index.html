@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📱 Android Fragments - Complete Code Examples</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        /* Code Example Cards */
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .example-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .example-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-header span {
+            font-size: 1.5em;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        /* Code Blocks */
+        .code-block {
+            background: #1e1e1e;
+            border-radius: 12px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .code-header {
+            background: #2d2d2d;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #3d3d3d;
+        }
+
+        .code-title {
+            color: #fff;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .code-body {
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        pre {
+            margin: 0;
+            color: #d4d4d4;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Syntax Highlighting */
+        .keyword { color: #569cd6; }
+        .string { color: #ce9178; }
+        .comment { color: #6a9955; }
+        .annotation { color: #4ec9b0; }
+        .type { color: #4ec9b0; }
+
+        /* Demo Buttons */
+        .demo-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+        }
+
+        .demo-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Output Area */
+        .output-area {
+            background: #f5f5f5;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .output-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Android Device Mockup */
+        .device-mockup {
+            background: #1a1a1a;
+            border-radius: 30px;
+            padding: 15px;
+            max-width: 350px;
+            margin: 20px auto;
+        }
+
+        .device-screen {
+            background: #f5f5f5;
+            border-radius: 20px;
+            padding: 15px;
+            min-height: 400px;
+        }
+
+        /* Tab Navigation Demo */
+        .tab-demo {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            background: #e0e0e0;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .tab-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            min-height: 200px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Back Stack Visual */
+        .back-stack-demo {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .stack-item {
+            width: 60px;
+            height: 60px;
+            background: #ffd700;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(30px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Lifecycle Logger */
+        .lifecycle-log {
+            background: #2d2d2d;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            height: 150px;
+            overflow-y: auto;
+        }
+
+        .log-entry {
+            margin: 3px 0;
+            font-size: 12px;
+            border-bottom: 1px solid #3d3d3d;
+            padding: 3px;
+        }
+
+        /* XML vs Java Toggle */
+        .toggle-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .toggle-btn {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 20px;
+            background: #e0e0e0;
+            cursor: pointer;
+        }
+
+        .toggle-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Note Box */
+        .note-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffd700;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .note-box strong {
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📱 Android Fragments</h1>
+            <p>Complete Code Examples with Live Demos • Perfect for Classroom Teaching</p>
+        </div>
+
+        <!-- Example Grid -->
+        <div class="example-grid">
+            
+            <!-- EXAMPLE 1: Basic Fragment -->
+            <div class="example-card">
+                <div class="card-header">
+                    <span>🧩</span> Example 1: Basic Fragment
+                </div>
+                <div class="card-content">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-title">📄 MyFragment.java</span>
+                        </div>
+                        <div class="code-body">
+                            <pre>
+<span class="keyword">public class</span> <span class="type">MyFragment</span> <span class="keyword">extends</span> <span class="type">Fragment</span> {
+    
+    <span class="comment">// Factory method for creating fragment</span>
+    <span class="keyword">public static</span> <span class="type">MyFragment</span> <span class="function">newInstance</span>(String param) {
+        <span class="type">MyFragment</span> fragment = <span class="keyword">new</span> <span class="type">MyFragment</span>();
+        <span class="type">Bundle</span> args = <span class="keyword">new</span> <span class="type">Bundle</span>();
+        args.putString(<span class="string">"param"</span>, param);
+        fragment.setArguments(args);
+        <span class="keyword">return</span> fragment;
+    }
+
+    <span class="annotation">@Override</span>
+    <span class="keyword">public</span> <span class="type">View</span> <span class="function">onCreateView</span>(<span class="type">LayoutInflater</span> inflater, 
+                             <span class="type">ViewGroup</span> container,
+                             <span class="type">Bundle</span> savedInstanceState) {
+        <span class="comment">// Inflate the layout for this fragment</span>
+        <span class="keyword">return</span> inflater.inflate(R.layout.<span class="type">fragment_my</span>, 
+                               container, <span class="keyword">false</span>);
+    }
+
+    <span class="annotation">@Override</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="function">onViewCreated</span>(<span class="annotation">@NonNull</span> <span class="type">View</span> view, 
+                              <span class="annotation">@Nullable</span> <span class="type">Bundle</span> savedInstanceState) {
+        <span class="keyword">super</span>.onViewCreated(view, savedInstanceState);
+        
+        <span class="comment">// Initialize views</span>
+        <span class="type">TextView</span> textView = view.findViewById(R.id.textView);
+        <span class="type">Button</span> button = view.findViewById(R.id.button);
+        
+        <span class="comment">// Get arguments</span>
+        <span class="keyword">if</span> (getArguments() != <span class="keyword">null</span>) {
+            String param = getArguments().getString(<span class="string">"param"</span>);
+            textView.setText(param);
+        }
+        
+        <span class="comment">// Set click listener</span>
+        button.setOnClickListener(v -> {
+            <span class="type">Toast</span>.makeText(getActivity(), 
+                         <span class="string">"Button clicked!"</span>, 
+                         <span class="type">Toast</span>.LENGTH_SHORT).show();
+        });
+    }
+}</pre>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-title">📄 fragment_my.xml</span>
+                        </div>
+                        <div class="code-body">
+                            <pre>
+&lt;?xml version=<span class="string">"1.0"</span> encoding=<span class="string">"utf-8"</span>?&gt;
+&lt;<span class="type">LinearLayout</span> 
+    xmlns:android=<span class="string">"http://schemas.android.com/apk/res/android"</span>
+    android:layout_width=<span class="string">"match_parent"</span>
+    android:layout_height=<span class="string">"match_parent"</span>
+    android:orientation=<span class="string">"vertical"</span>
+    android:padding=<span class="string">"16dp"</span>&gt;
+
+    &lt;<span class="type">TextView</span>
+        android:id=<span class="string">"@+id/textView"</span>
+        android:layout_width=<span class="string">"wrap_content"</span>
+        android:layout_height=<span class="string">"wrap_content"</span>
+        android:text=<span class="string">"Hello from Fragment!"</span>
+        android:textSize=<span class="string">"24sp"</span>/&gt;
+
+    &lt;<span class="type">Button</span>
+        android:id=<span class="string">"@+id/button"</span>
+        android:layout_width=<span class="string">"wrap_content"</span>
+        android:layout_height=<span class="string">"wrap_content"</span>
+        android:text=<span class="string">"Click Me"</span>
+        android:layout_marginTop=<span class="string">"16dp"</span>/&gt;
+
+&lt;/<span class="type">LinearLayout</span>&gt;</pre>
+                        </div>
+                    </div>
+
+                    <div class="note-box">
+                        <strong>👨‍🏫 Teaching Point:</strong> 
+                        <ul>
+                            <li>Fragment has its own layout file (XML)</li>
+                            <li>onCreateView() inflates the layout</li>
+                            <li>onViewCreated() is where you initialize views</li>
+                            <li>Use newInstance() pattern for passing data</li>
+                        </ul>
+                    </div>
+
+                    <!-- Live Demo -->
+                    <div class="device-mockup">
+                        <div class="device-screen" style="text-align: center;">
+                            <span style="font-size: 3em;">🧩</span>
+                            <h3>MyFragment Demo</h3>
+                            <p style="color: #333;">Hello from Fragment!</p>
+                            <button class="demo-btn" onclick="alert('Button clicked in fragment!')">Click Me</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXAMPLE 2: Fragment Transaction -->
+            <div class="example-card">
+                <div class="card-header">
+                    <span>🔄</span> Example 2: Fragment Transaction
+                </div>
+                <div class="card-content">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-title">📄 MainActivity.java - Fragment Replacement</span>
+                        </div>
+                        <div class="code-body">
+                            <pre>
+<span class="keyword">public class</span> <span class="type">MainActivity</span> <span class="keyword">extends</span> <span class="type">AppCompatActivity</span> {
+    
+    <span class="keyword">private</span> <span class="type">FragmentManager</span> fragmentManager;
+    
+    <span class="annotation">@Override</span>
+    <span class="keyword">protected</span> <span class="keyword">void</span> <span class="function">onCreate</span>(<span class="type">Bundle</span> savedInstanceState) {
+        <span class="keyword">super</span>.onCreate(savedInstanceState);
+        setContentView(R.layout.<span class="type">activity_main</span>);
+        
+        fragmentManager = getSupportFragmentManager();
+        
+        <span class="comment">// Load initial fragment</span>
+        loadFragment(<span class="keyword">new</span> <span class="type">HomeFragment</span>(), <span class="keyword">false</span>);
+        
+        <span class="comment">// Button click to swap fragments</span>
+        findViewById(R.id.btn_swap).setOnClickListener(v -> {
+            <span class="type">Fragment</span> newFragment = <span class="keyword">new</span> <span class="type">ProfileFragment</span>();
+            loadFragment(newFragment, <span class="keyword">true</span>);
+        });
+    }
+    
+    <span class="keyword">private</span> <span class="keyword">void</span> <span class="function">loadFragment</span>(<span class="type">Fragment</span> fragment, <span class="keyword">boolean</span> addToBackStack) {
+        <span class="type">FragmentTransaction</span> transaction = fragmentManager.beginTransaction();
+        
+        <span class="comment">// Add animation</span>
+        transaction.setCustomAnimations(
+            R.anim.<span class="type">slide_in_right</span>,   <span class="comment">// enter</span>
+            R.anim.<span class="type">slide_out_left</span>,   <span class="comment">// exit</span>
+            R.anim.<span class="type">slide_in_left</span>,    <span class="comment">// popEnter</span>
+            R.anim.<span class="type">slide_out_right</span>   <span class="comment">// popExit</span>
+        );
+        
+        <span class="comment">// Replace fragment</span>
+        transaction.replace(R.id.<span class="type">fragment_container</span>, fragment);
+        
+        <span class="comment">// Add to backstack if needed</span>
+        <span class="keyword">if</span> (addToBackStack) {
+            transaction.addToBackStack(<span class="keyword">null</span>);
+        }
+        
+        <span class="comment">// Commit</span>
+        transaction.commit();
+    }
+}</pre>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-title">📄 activity_main.xml</span>
+                        </div>
+                        <div class="code-body">
+                            <pre>
+&lt;?xml version=<span class="string">"1.0"</span> encoding=<span class="string">"utf-8"</span>?&gt;
+&lt;<span class="type">LinearLayout</span> 
+    xmlns:android=<span class="string">"http://schemas.android.com/apk/res/android"</span>
+    android:layout_width=<span class="string">"match_parent"</span>
+    android:layout_height=<span class="string">"match_parent"</span>
+    android:orientation=<span class="string">"vertical"</span>&gt;
+
+    &lt;<span class="type">FrameLayout</span>
+        android:id=<span class="string">"@+id/fragment_container"</span>
+        android:layout_width=<span class="string">"match_parent"</span>
+        android:layout_height=<span class="string">"0dp"</span>
+        android:layout_weight=<span class="string">"1"</span>/&gt;
+
+    &lt;<span class="type">LinearLayout</span>
+        android:layout_width=<span class="string">"match_parent"</span>
+        android:layout_height=<span class="string">"wrap_content"</span>
+        android:orientation=<span class="string">"horizontal"</span>
+        android:padding=<span class="string">"16dp"</span>&gt;
+
+        &lt;<span class="type">Button</span>
+            android:id=<span class="string">"@+id/btn_home"</span>
+            android:layout_width=<span class="string">"0dp"</span>
+            android:layout_height=<span class="string">"wrap_content"</span>
+            android:layout_weight=<span class="string">"1"</span>
+            android:text=<span class="string">"Home"</span>/&gt;
+
+        &lt;<span class="type">Button</span>
+            android:id=<span class="string">"@+id/btn_profile"</span>
+            android:layout_width=<span class="string">"0dp"</span>
+            android:layout_height=<span class="string">"wrap_content"</span>
+            android:layout_weight=<span class="string">"1"</span>
+            android:text=<span class="string">"Profile"</span>/&gt;
+
+    &lt;/<span class="type">LinearLayout</span>&gt;
+
+&lt;/<span class="type">LinearLayout</span>&gt;</pre>
+                        </div>
+                    </div>
+
+                    <!-- Live Demo -->
+                    <div class="device-mockup">
+                        <div class="device-screen">
+                            <div id="demoFragmentContainer" style="background: #667eea; color: white; padding: 40px; text-align: center; border-radius: 10px;">
+                                <span style="font-size: 3em;">🏠</span>
+                                <h3>Home Fragment</h3>
+                            </div>
+                            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                                <button class="demo-btn" onclick="swapDemoFragment('home')">🏠 Home</button>
+                                <button class="demo-btn" onclick="swapDemoFragment('profile')">👤 Profile</button>
+                                <button class="demo-btn" onclick="demoBack()">↩️ Back</button>
+                            </div>
+                            <div class="back-stack-demo" id="demoBackStack">
+                                <div class="stack-item">Home</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXAMPLE 3: Fragment Communication -->
+            <div class="example-card">
+                <div class="card-header">
+                    <span>📞</span> Example 3: Fragment Communication
+                </div>
+                <div class="card-content">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-title">📄 ListFragment.java - Using Interface</span>
+                        </div>
+                        <div class="code-body">
+                            <pre>
+<span class="keyword">public class</span> <span class="type">ListFragment</span> <span class="keyword">extends</span> <span class="type">Fragment</span> {
+    
+    <span class="comment">// 1. Define interface</span>
+    <span class="keyword">public interface</span> <span class="type">OnItemSelectedListener</span> {
+        <span class="keyword">void</span> <span class="function">onItemSelected</span>(String itemId, String itemName);
+    }
+    
+    <span class="keyword">private</span> <span class="type">OnItemSelectedListener</span> listener;
+    
+    <span class="comment">// 2. Attach listener</span>
+    <span class="annotation">@Override</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="function">onAttach</span>(<span class="annotation">@NonNull</span> <span class="type">Context</span> context) {
+        <span class="keyword">super</span>.onAttach(context);
+        <span class="keyword">try</span> {
+            listener = (<span class="type">OnItemSelectedListener</span>) context;
+        } <span class="keyword">catch</span> (<span class="type">ClassCastException</span> e) {
+            <span class="keyword">throw new</span> <span class="type">ClassCastException</span>(context.toString() + 
+                <span class="string">" must implement OnItemSelectedListener"</span>);
+        }
+    }
+    
+    <span class="annotation">@Override</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="function">onViewCreated</span>(<span class="annotation">@NonNull</span> <span class="type">View</span> view, 
+                              <span class="annotation">@Nullable</span> <span class="type">Bundle</span> savedInstanceState) {
+        <span class="keyword">super</span>.onViewCreated(view, savedInstanceState);
+        
+        <span class="comment">// Setup RecyclerView with items</span>
+        <span class="type">RecyclerView</span> recyclerView = view.findViewById(R.id.recyclerView);
+        
+        <span class="comment">// When item is clicked, communicate with Activity</span>
+        recyclerView.addOnItemTouchListener(<span class="keyword">new</span> <span class="type">RecyclerItemClickListener</span>(getContext(),
+            (view1, position) -> {
+                String itemId = <span class="string">"item_"</span> + position;
+                String itemName = <span class="string">"Item "</span> + position;
+                
+                <span class="comment">// 3. Send data to Activity</span>
+                listener.onItemSelected(itemId, itemName);
+            }));
+    }
+    
+    <span class="annotation">@Override</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="function">onDetach</span>() {
+        <span class="keyword">super</span>.onDetach();
+        listener = <span class="keyword">null</span>; <span class="comment">// Avoid memory leaks</span>
+    }
+}</pre>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-title">📄 MainActivity.java - Implementing Interface</span>
+                        </div>
+                        <div class="code-body">
+                            <pre>
+<span class="keyword">public class</span> <span class="type">MainActivity</span> <span class="keyword">extends</span> <span class="type">AppCompatActivity</span> 
+        <span class="keyword">implements</span> <span class="type">ListFragment.OnItemSelectedListener</span> {
+    
+    <span class="annotation">@Override</span>
+    <span class="keyword">protected</span> <span class="keyword">void</span> <span class="function">onCreate</span>(<span class="type">Bundle</span> savedInstanceState) {
+        <span class="keyword">super</span>.onCreate(savedInstanceState);
+        setContentView(R.layout.<span class="type">activity_main</span>);
+        
+        <span class="comment">// Load ListFragment</span>
+        <span class="keyword">if</span> (savedInstanceState == <span class="keyword">null</span>) {
+            getSupportFragmentManager().beginTransaction()
+                .replace(R.id.container, <span class="keyword">new</span> <span class="type">ListFragment</span>())
+                .commit();
+        }
+    }
+    
+    <span class="comment">// 4. Implement interface method</span>
+    <span class="annotation">@Override</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="function">onItemSelected</span>(String itemId, String itemName) {
+        <span class="comment">// Update DetailFragment with selected item</span>
+        <span class="type">DetailFragment</span> detailFragment = 
+            <span class="type">DetailFragment</span>.newInstance(itemId, itemName);
+        
+        getSupportFragmentManager().beginTransaction()
+            .replace(R.id.container, detailFragment)
+            .addToBackStack(<span class="keyword">null</span>)
+            .commit();
+            
+        <span class="comment">// Update toolbar title</span>
+        getSupportActionBar().setTitle(itemName);
+    }
+}</pre>
+                        </div>
+                    </div>
+
+                    <!-- Live Demo -->
+                    <div class="device-mockup">
+                        <div class="device-screen">
+                            <h4 style="text-align: center;">📋 Select an item:</h4>
+                            <div style="margin: 15px 0;">
+                                <button class="demo-btn" onclick="selectItem('1', 'Product A')">Product A</button>
+                                <button class="demo-btn" onclick="selectItem('2', 'Product B')">Product B</button>
+                                <button class="demo-btn" onclick="selectItem('3', 'Product C')">Product C</button>
+                            </div>
+                            <div id="selectedItemDisplay" class="output-area">
+                                <div class="output-title">📦 Selected Item:</div>
+                                <p id="selectedItemText">None</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXAMPLE 4: ViewModel with Fragments -->
+            <div class="example-card">
+                <div class="card-header">
+                    <span>📊</span> Example 4: Shared ViewModel
+                </div>
+                <div class="card-content">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-title">📄 SharedViewModel.java</span>
+                        </div>
+                        <div class="code-body">
+                            <pre>
+<span class="keyword">public class</span> <span class="type">SharedViewModel</span> <span class="keyword">extends</span> <span class="type">ViewModel</span> {
+    
+    <span class="keyword">private final</span> <span class="type">MutableLiveData</span>&lt;String&gt; selectedItem = 
+        <span class="keyword">new</span> <span class="type">MutableLiveData</span>&lt;&gt;();
+    
+    <span class="keyword">private final</span> <span class="type">MutableLiveData</span>&lt;List&lt;String&gt;&gt; itemList = 
+        <span class="keyword">new</span> <span class="type">MutableLiveData</span>&lt;&gt;();
+    
+    <span class="keyword">private final</span> <span class="type">MutableLiveData</span>&lt;Boolean&gt; isLoading = 
+        <span class="keyword">new</span> <span class="type">MutableLiveData</span>&lt;&gt;(<span class="keyword">false</span>);
+    
+    <span class="keyword">public</span> <span class="type">LiveData</span>&lt;String&gt; <span class="function">getSelectedItem</span>() {
+        <span class="keyword">return</span> selectedItem;
+    }
+    
+    <span class="keyword">public void</span> <span class="function">setSelectedItem</span>(String item) {
+        selectedItem.setValue(item);
+    }
+    
+    <span class="keyword">public</span> <span class="type">LiveData</span>&lt;List&lt;String&gt;&gt; <span class="function">getItemList</span>() {
+        <span class="keyword">return</span> itemList;
+    }
+    
+    <span class="keyword">public void</span> <span class="function">loadItems</span>() {
+        isLoading.setValue(<span class="keyword">true</span>);
+        
+        <span class="comment">// Simulate network call</span>
+        <span class="keyword">new</span> <span class="type">Handler</span>().postDelayed(() -> {
+            List&lt;String&gt; items = Arrays.asList(
+                <span class="string">"Item 1"</span>, <span class="string">"Item 2"</span>, <span class="string">"Item 3"</span>, <span class="string">"Item 4"</span>
+            );
+            itemList.setValue(items);
+            isLoading.setValue(<span class="keyword">false</span>);
+        }, 2000);
+    }
+    
+    <span class="keyword">public</span> <span class="type">LiveData</span>&lt;Boolean&gt; <span class="function">getIsLoading</span>() {
+        <span class="keyword">return</span> isLoading;
+    }
+}</pre>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-title">📄 ListFragment.java - Using ViewModel</span>
+                        </div>
+                        <div class="code-body">
+                            <pre>
+<span class="keyword">public class</span> <span class="type">ListFragment</span> <span class="keyword">extends</span> <span class="type">Fragment</span> {
+    
+    <span class="keyword">private</span> <span class="type">SharedViewModel</span> viewModel;
+    <span class="keyword">private</span> <span class="type">ListAdapter</span> adapter;
+    
+    <span class="annotation">@Override</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="function">onViewCreated</span>(<span class="annotation">@NonNull</span> <span class="type">View</span> view, 
+                              <span class="annotation">@Nullable</span> <span class="type">Bundle</span> savedInstanceState) {
+        <span class="keyword">super</span>.onViewCreated(view, savedInstanceState);
+        
+        <span class="comment">// Get ViewModel (shared with activity and other fragments)</span>
+        viewModel = <span class="keyword">new</span> <span class="type">ViewModelProvider</span>(requireActivity())
+            .get(<span class="type">SharedViewModel</span>.class);
+        
+        <span class="comment">// Setup RecyclerView</span>
+        <span class="type">RecyclerView</span> recyclerView = view.findViewById(R.id.recyclerView);
+        adapter = <span class="keyword">new</span> <span class="type">ListAdapter</span>();
+        recyclerView.setAdapter(adapter);
+        
+        <span class="comment">// Observe data from ViewModel</span>
+        viewModel.getItemList().observe(getViewLifecycleOwner(), items -> {
+            adapter.submitList(items);
+        });
+        
+        viewModel.getIsLoading().observe(getViewLifecycleOwner(), isLoading -> {
+            <span class="comment">// Show/hide progress bar</span>
+            view.findViewById(R.id.progressBar).setVisibility(
+                isLoading ? <span class="type">View</span>.VISIBLE : <span class="type">View</span>.GONE
+            );
+        });
+        
+        <span class="comment">// Load data</span>
+        viewModel.loadItems();
+    }
+}</pre>
+                        </div>
+                    </div>
+
+                    <!-- Live Demo -->
+                    <div class="device-mockup">
+                        <div class="device-screen">
+                            <h4>🔄 Shared ViewModel Demo</h4>
+                            <div style="display: flex; gap: 10px; margin: 15px 0;">
+                                <button class="demo-btn" onclick="simulateDataLoad()">Load Data</button>
+                                <button class="demo-btn" onclick="clearData()">Clear</button>
+                            </div>
+                            <div id="viewModelData" class="output-area">
+                                <div>Loading: <span id="loadingStatus">false</span></div>
+                                <div>Items: <span id="itemList">[]</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXAMPLE 5: Fragment Lifecycle Logging -->
+            <div class="example-card">
+                <div class="card-header">
+                    <span>🔄</span> Example 5: Lifecycle Callbacks
+                </div>
+                <div class="card-content">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-title">📄 LifecycleFragment.java</span>
+                        </div>
+                        <div class="code-body">
+                            <pre>
+<span class="keyword">public class</span> <span class="type">LifecycleFragment</span> <span class="keyword">extends</span> <span class="type">Fragment</span> {
+    
+    <span class="keyword">private static final</span> <span class="type">String</span> TAG = <span class="string">"FragmentLifecycle"</span>;
+    
+    <span class="annotation">@Override</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="function">onAttach</span>(<span class="annotation">@NonNull</span> <span class="type">Context</span> context) {
+        <span class="keyword">super</span>.onAttach(context);
+        log(<span class="string">"onAttach"</span>);
+    }
+    
+    <span class="annotation">@Override</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="function">onCreate</span>(<span class="annotation">@Nullable</span> <span class="type">Bundle</span> savedInstanceState) {
+        <span class="keyword">super</span>.onCreate(savedInstanceState);
+        log(<span class="string">"onCreate"</span>);
+    }
+    
+    <span class="annotation">@Override</span>
+    <span class="keyword">public</span> <span class="type">View</span> <span class="function">onCreateView</span>(<span class="annotation">@NonNull</span> <span class="type">LayoutInflater</span> inflater,
+                             <span class="annotation">@Nullable</span> <span class="type">ViewGroup</span> container,
+                             <span class="annotation">@Nullable</span> <span class="type">Bundle</span> savedInstanceState) {
+        log(<span class="string">"onCreateView"</span>);
+        <span class="keyword">return</span> inflater.inflate(R.layout.<span class="type">fragment_lifecycle</span>, 
+                               container, <span class="keyword">false</span>);
+    }
+    
+    <span class="annotation">@Override</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="function">onViewCreated</span>(<span class="annotation">@NonNull</span> <span class="type">View</span> view, 
+                              <span class="annotation">@Nullable</span> <span class="type">Bundle</span> savedInstanceState) {
+        <span class="keyword">super</span>.onViewCreated(view, savedInstanceState);
+        log(<span class="string">"onViewCreated"</span>);
+    }
+    
+    <span class="annotation">@Override</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="function">onStart</span>() {
+        <span class="keyword">super</span>.onStart();
+        log(<span class="string">"onStart"</span>);
+    }
+    
+    <span class="annotation">@Override</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="function">onResume</span>() {
+        <span class="keyword">super</span>.onResume();
+        log(<span class="string">"onResume"</span>);
+    }
+    
+    <span class="annotation">@Override</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="function">onPause</span>() {
+        <span class="keyword">super</span>.onPause();
+        log(<span class="string">"onPause"</span>);
+    }
+    
+    <span class="annotation">@Override</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="function">onStop</span>() {
+        <span class="keyword">super</span>.onStop();
+        log(<span class="string">"onStop"</span>);
+    }
+    
+    <span class="annotation">@Override</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="function">onDestroyView</span>() {
+        <span class="keyword">super</span>.onDestroyView();
+        log(<span class="string">"onDestroyView"</span>);
+    }
+    
+    <span class="annotation">@Override</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="function">onDestroy</span>() {
+        <span class="keyword">super</span>.onDestroy();
+        log(<span class="string">"onDestroy"</span>);
+    }
+    
+    <span class="annotation">@Override</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="function">onDetach</span>() {
+        <span class="keyword">super</span>.onDetach();
+        log(<span class="string">"onDetach"</span>);
+    }
+    
+    <span class="keyword">private</span> <span class="keyword">void</span> <span class="function">log</span>(String method) {
+        Log.d(TAG, <span class="string">"Lifecycle: "</span> + method);
+        <span class="comment">// Update UI if needed</span>
+        <span class="keyword">if</span> (getView() != <span class="keyword">null</span>) {
+            <span class="type">TextView</span> logView = getView().findViewById(R.id.logView);
+            logView.append(method + <span class="string">"\n"</span>);
+        }
+    }
+}</pre>
+                        </div>
+                    </div>
+
+                    <!-- Live Demo -->
+                    <div class="device-mockup">
+                        <div class="device-screen">
+                            <h4>📝 Lifecycle Logger</h4>
+                            <div class="lifecycle-log" id="lifecycleLog">
+                                <div class="log-entry">▶️ Click buttons to see lifecycle</div>
+                            </div>
+                            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                                <button class="demo-btn" onclick="addFragment()">➕ Add Fragment</button>
+                                <button class="demo-btn" onclick="removeFragment()">➖ Remove Fragment</button>
+                                <button class="demo-btn" onclick="clearLog()">🗑️ Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- XML Layout Examples Section -->
+        <div style="margin-top: 40px;">
+            <h2 style="color: white; margin-bottom: 20px;">📐 Layout XML Examples</h2>
+            <div class="example-grid">
+                
+                <!-- FrameLayout Container -->
+                <div class="example-card">
+                    <div class="card-header">
+                        <span>🖼️</span> FrameLayout Container
+                    </div>
+                    <div class="card-content">
+                        <div class="code-block">
+                            <div class="code-body">
+                                <pre>
+&lt;!-- Best for single fragment container --&gt;
+&lt;<span class="type">FrameLayout</span>
+    android:id=<span class="string">"@+id/fragment_container"</span>
+    android:layout_width=<span class="string">"match_parent"</span>
+    android:layout_height=<span class="string">"match_parent"</span>
+    android:background=<span class="string">"@android:color/white"</span> /&gt;</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LinearLayout Container -->
+                <div class="example-card">
+                    <div class="card-header">
+                        <span>📏</span> LinearLayout Container
+                    </div>
+                    <div class="card-content">
+                        <div class="code-block">
+                            <div class="code-body">
+                                <pre>
+&lt;!-- For multiple fragments in a row/column --&gt;
+&lt;<span class="type">LinearLayout</span>
+    android:layout_width=<span class="string">"match_parent"</span>
+    android:layout_height=<span class="string">"match_parent"</span>
+    android:orientation=<span class="string">"horizontal"</span>&gt;
+
+    &lt;<span class="type">FrameLayout</span>
+        android:id=<span class="string">"@+id/list_container"</span>
+        android:layout_width=<span class="string">"0dp"</span>
+        android:layout_height=<span class="string">"match_parent"</span>
+        android:layout_weight=<span class="string">"1"</span>/&gt;
+
+    &lt;<span class="type">FrameLayout</span>
+        android:id=<span class="string">"@+id/detail_container"</span>
+        android:layout_width=<span class="string">"0dp"</span>
+        android:layout_height=<span class="string">"match_parent"</span>
+        android:layout_weight=<span class="string">"2"</span>/&gt;
+
+&lt;/<span class="type">LinearLayout</span>&gt;</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animation Files -->
+                <div class="example-card">
+                    <div class="card-header">
+                        <span>🎨</span> Animation XML (res/anim/)
+                    </div>
+                    <div class="card-content">
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-title">slide_in_right.xml</span>
+                            </div>
+                            <div class="code-body">
+                                <pre>
+&lt;?xml version=<span class="string">"1.0"</span> encoding=<span class="string">"utf-8"</span>?&gt;
+&lt;<span class="type">set</span> xmlns:android=<span class="string">"http://schemas.android.com/apk/res/android"</span>&gt;
+    &lt;<span class="type">translate</span>
+        android:duration=<span class="string">"300"</span>
+        android:fromXDelta=<span class="string">"100%"</span>
+        android:toXDelta=<span class="string">"0%"</span> /&gt;
+    
+    &lt;<span class="type">alpha</span>
+        android:duration=<span class="string">"300"</span>
+        android:fromAlpha=<span class="string">"0.0"</span>
+        android:toAlpha=<span class="string">"1.0"</span> /&gt;
+&lt;/<span class="type">set</span>&gt;</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Best Practices Summary -->
+        <div style="margin-top: 40px; background: rgba(255,255,255,0.1); border-radius: 20px; padding: 30px;">
+            <h2 style="color: white; margin-bottom: 20px;">💡 Best Practices Summary</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div style="color: white;">
+                    <h3 style="color: #ffd700;">✅ DO</h3>
+                    <ul style="list-style-type: none;">
+                        <li>✓ Use newInstance() pattern</li>
+                        <li>✓ Add transactions to backstack</li>
+                        <li>✓ Use ViewModel for shared data</li>
+                        <li>✓ Clear bindings in onDestroyView()</li>
+                        <li>✓ Check for null getActivity()</li>
+                    </ul>
+                </div>
+                <div style="color: white;">
+                    <h3 style="color: #ff6b6b;">❌ DON'T</h3>
+                    <ul style="list-style-type: none;">
+                        <li>✗ Store Activity context in static</li>
+                        <li>✗ Perform transactions after save</li>
+                        <li>✗ Assume fragment is attached</li>
+                        <li>✗ Use getActivity() in background</li>
+                        <li>✗ Forget to handle configuration changes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Demo variables
+        let demoBackStack = ['Home'];
+        let lifecycleLog = [];
+
+        // Fragment swap demo
+        function swapDemoFragment(type) {
+            const container = document.getElementById('demoFragmentContainer');
+            const backStackDiv = document.getElementById('demoBackStack');
+            
+            if (type === 'home') {
+                container.innerHTML = '<span style="font-size: 3em;">🏠</span><h3>Home Fragment</h3>';
+                demoBackStack.push('Home');
+            } else {
+                container.innerHTML = '<span style="font-size: 3em;">👤</span><h3>Profile Fragment</h3>';
+                demoBackStack.push('Profile');
+            }
+            
+            // Update back stack visual
+            updateBackStackVisual();
+            
+            // Log lifecycle
+            addToLifecycleLog('onPause - Previous Fragment');
+            addToLifecycleLog('onStop - Previous Fragment');
+            addToLifecycleLog('onCreateView - New Fragment');
+            addToLifecycleLog('onStart - New Fragment');
+            addToLifecycleLog('onResume - New Fragment');
+        }
+
+        function demoBack() {
+            if (demoBackStack.length > 1) {
+                demoBackStack.pop();
+                const previous = demoBackStack[demoBackStack.length - 1];
+                const container = document.getElementById('demoFragmentContainer');
+                
+                if (previous === 'Home') {
+                    container.innerHTML = '<span style="font-size: 3em;">🏠</span><h3>Home Fragment</h3>';
+                } else {
+                    container.innerHTML = '<span style="font-size: 3em;">👤</span><h3>Profile Fragment</h3>';
+                }
+                
+                updateBackStackVisual();
+                addToLifecycleLog('onBackPressed() - Pop from backstack');
+            }
+        }
+
+        function updateBackStackVisual() {
+            const backStackDiv = document.getElementById('demoBackStack');
+            if (backStackDiv) {
+                backStackDiv.innerHTML = demoBackStack.map(item => 
+                    `<div class="stack-item">${item}</div>`
+                ).join('');
+            }
+        }
+
+        // Communication demo
+        function selectItem(id, name) {
+            document.getElementById('selectedItemText').innerHTML = 
+                `<strong>${name}</strong> (ID: ${id})`;
+            addToLifecycleLog(`onItemSelected: ${name}`);
+        }
+
+        // ViewModel demo
+        function simulateDataLoad() {
+            document.getElementById('loadingStatus').innerHTML = 'true';
+            addToLifecycleLog('Loading data...');
+            
+            setTimeout(() => {
+                document.getElementById('loadingStatus').innerHTML = 'false';
+                document.getElementById('itemList').innerHTML = 
+                    '["Item 1", "Item 2", "Item 3", "Item 4"]';
+                addToLifecycleLog('Data loaded successfully');
+            }, 2000);
+        }
+
+        function clearData() {
+            document.getElementById('loadingStatus').innerHTML = 'false';
+            document.getElementById('itemList').innerHTML = '[]';
+            addToLifecycleLog('Data cleared');
+        }
+
+        // Lifecycle demo
+        function addFragment() {
+            addToLifecycleLog('onAttach');
+            addToLifecycleLog('onCreate');
+            addToLifecycleLog('onCreateView');
+            addToLifecycleLog('onViewCreated');
+            addToLifecycleLog('onStart');
+            addToLifecycleLog('onResume');
+        }
+
+        function removeFragment() {
+            addToLifecycleLog('onPause');
+            addToLifecycleLog('onStop');
+            addToLifecycleLog('onDestroyView');
+            addToLifecycleLog('onDestroy');
+            addToLifecycleLog('onDetach');
+        }
+
+        function addToLifecycleLog(message) {
+            const logDiv = document.getElementById('lifecycleLog');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logDiv.appendChild(entry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function clearLog() {
+            document.getElementById('lifecycleLog').innerHTML = '';
+        }
+    </script>
+</body>
+</html>
